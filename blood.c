@@ -15,7 +15,7 @@
 
 #define MAX 200
 
-// Function declarations
+// FUNCTION DECLARATIONS
 
 void addDonor(void);
 void viewDonors(void);
@@ -28,7 +28,7 @@ void bookAppointment(void);
 void viewAppointments(void);
 void recordUsage(void);
 
-// ---------------- INPUT FUNCTIONS ----------------
+// INPUT FUNCTIONS
 
 void readLine(char *str, int size)
 {
@@ -101,7 +101,7 @@ int isValidBloodGroup(const char *bg)
     return 0;
 }
 
-// ---------------- STRUCTURES ----------------
+// STRUCTURES
 
 typedef struct
 {
@@ -127,7 +127,7 @@ typedef struct
     int distance;
 } Hospital;
 
-// ---------------- LOGIN SYSTEM ----------------
+// LOGIN SYSTEM
 
 int login(void)
 {
@@ -151,25 +151,25 @@ int login(void)
     readLine(password, sizeof(password));
 
     if (role == 1 &&
-        strcmp(username, "NINAD") == 0 &&
-        strcmp(password, "NINAD123") == 0)
+        strcmp(username, "DOCTOR01") == 0 &&
+        strcmp(password, "Doc@123") == 0)
         return 1;
 
     if (role == 2 &&
-        strcmp(username, "ALPESH") == 0 &&
-        strcmp(password, "ALPESH123") == 0)
+        strcmp(username, "LEADER01") == 0 &&
+        strcmp(password, "Lead@123") == 0)
         return 2;
 
     if (role == 3 &&
-        strcmp(username, "ASMITA") == 0 &&
-        strcmp(password, "ASMITA123") == 0)
+        strcmp(username, "FINDER01") == 0 &&
+        strcmp(password, "Find@123") == 0)
         return 3;
 
     printf(RED "\nInvalid Login!\n" RESET);
     return 0;
 }
 
-// ---------------- ADD DONOR ----------------
+// ADD DONOR
 
 void addDonor(void)
 {
@@ -219,7 +219,7 @@ void addDonor(void)
     printf(GREEN "\nDonor Added Successfully!\n" RESET);
 }
 
-// ---------------- VIEW DONORS ----------------
+// VIEW DONORS
 
 void viewDonors(void)
 {
@@ -232,10 +232,9 @@ void viewDonors(void)
     }
 
     char line[MAX];
+    int found = 0;
 
     printf(GREEN "\n========== DONOR LIST ==========\n" RESET);
-
-    int found = 0;
 
     while (fgets(line, sizeof(line), fp))
     {
@@ -277,7 +276,7 @@ void viewDonors(void)
     fclose(fp);
 }
 
-// ---------------- UPDATE STOCK ----------------
+// UPDATE STOCK
 
 void updateStock(void)
 {
@@ -317,7 +316,7 @@ void updateStock(void)
     printf(GREEN "\nStock Updated Successfully!\n" RESET);
 }
 
-// ---------------- CHECK AVAILABILITY ----------------
+// CHECK AVAILABILITY
 
 void checkAvailability(void)
 {
@@ -394,7 +393,7 @@ void checkAvailability(void)
     fclose(fp);
 }
 
-// ---------------- FIND NEAREST HOSPITAL ----------------
+// FIND NEAREST HOSPITAL
 
 void findNearest(void)
 {
@@ -454,14 +453,14 @@ void findNearest(void)
     fclose(fp);
 }
 
-// ---------------- CHECK APPOINTMENT ----------------
+// CHECK APPOINTMENT
 
 void checkAppointment(void)
 {
     printf(GREEN "\nDoctor Appointments Available: 10 AM - 4 PM\n" RESET);
 }
 
-// ---------------- BOOK APPOINTMENT ----------------
+// BOOK APPOINTMENT
 
 void bookAppointment(void)
 {
@@ -495,7 +494,7 @@ void bookAppointment(void)
     printf(GREEN "\nAppointment Booked Successfully!\n" RESET);
 }
 
-// ---------------- VIEW APPOINTMENTS ----------------
+// VIEW APPOINTMENTS
 
 void viewAppointments(void)
 {
@@ -537,7 +536,7 @@ void viewAppointments(void)
     fclose(fp);
 }
 
-// ---------------- RECORD BLOOD USAGE ----------------
+// RECORD BLOOD USAGE
 
 void recordUsage(void)
 {
@@ -578,7 +577,7 @@ void recordUsage(void)
     printf(GREEN "\nUsage Data Stored Successfully!\n" RESET);
 }
 
-// ---------------- SHORTAGE PREDICTION ----------------
+// SHORTAGE PREDICTION
 
 void shortagePrediction(void)
 {
@@ -670,7 +669,6 @@ void shortagePrediction(void)
         }
 
         float avgUsage = totalUsed / 30.0f;
-
         float daysLeft = (float)s.units / avgUsage;
 
         printf("Monthly Usage: %d units\n", totalUsed);
@@ -700,7 +698,7 @@ void shortagePrediction(void)
     fclose(usageFile);
 }
 
-// ---------------- MAIN FUNCTION ----------------
+// MAIN FUNCTION
 
 int main(void)
 {
@@ -716,7 +714,7 @@ int main(void)
             continue;
         }
 
-        // ---------------- DOCTOR MENU ----------------
+        // DOCTOR MENU
 
         if (role == 1)
         {
@@ -737,42 +735,20 @@ int main(void)
 
                 switch (ch)
                 {
-                    case 1:
-                        checkAvailability();
-                        break;
-
-                    case 2:
-                        findNearest();
-                        break;
-
-                    case 3:
-                        bookAppointment();
-                        break;
-
-                    case 4:
-                        viewAppointments();
-                        break;
-
-                    case 5:
-                        checkAppointment();
-                        break;
-
-                    case 6:
-                        printf(GREEN "Doctor Logged Out!\n" RESET);
-                        break;
-
-                    case 0:
-                        printf("Exiting Program...\n");
-                        exit(0);
-
-                    default:
-                        printf(RED "Invalid Choice!\n" RESET);
+                    case 1: checkAvailability(); break;
+                    case 2: findNearest(); break;
+                    case 3: bookAppointment(); break;
+                    case 4: viewAppointments(); break;
+                    case 5: checkAppointment(); break;
+                    case 6: printf(GREEN "Doctor Logged Out!\n" RESET); break;
+                    case 0: printf("Exiting Program...\n"); exit(0);
+                    default: printf(RED "Invalid Choice!\n" RESET);
                 }
 
             } while (ch != 6);
         }
 
-        // ---------------- LEADER MENU ----------------
+        // LEADER MENU
 
         else if (role == 2)
         {
@@ -792,38 +768,19 @@ int main(void)
 
                 switch (ch)
                 {
-                    case 1:
-                        addDonor();
-                        break;
-
-                    case 2:
-                        viewDonors();
-                        break;
-
-                    case 3:
-                        updateStock();
-                        break;
-
-                    case 4:
-                        recordUsage();
-                        break;
-
-                    case 5:
-                        printf(GREEN "Leader Logged Out!\n" RESET);
-                        break;
-
-                    case 0:
-                        printf("Exiting Program...\n");
-                        exit(0);
-
-                    default:
-                        printf(RED "Invalid Choice!\n" RESET);
+                    case 1: addDonor(); break;
+                    case 2: viewDonors(); break;
+                    case 3: updateStock(); break;
+                    case 4: recordUsage(); break;
+                    case 5: printf(GREEN "Leader Logged Out!\n" RESET); break;
+                    case 0: printf("Exiting Program...\n"); exit(0);
+                    default: printf(RED "Invalid Choice!\n" RESET);
                 }
 
             } while (ch != 5);
         }
 
-        // ---------------- FINDER MENU ----------------
+        // FINDER MENU
 
         else if (role == 3)
         {
@@ -842,28 +799,12 @@ int main(void)
 
                 switch (ch)
                 {
-                    case 1:
-                        checkAvailability();
-                        break;
-
-                    case 2:
-                        shortagePrediction();
-                        break;
-
-                    case 3:
-                        findNearest();
-                        break;
-
-                    case 4:
-                        printf(GREEN "Finder Logged Out!\n" RESET);
-                        break;
-
-                    case 0:
-                        printf("Exiting Program...\n");
-                        exit(0);
-
-                    default:
-                        printf(RED "Invalid Choice!\n" RESET);
+                    case 1: checkAvailability(); break;
+                    case 2: shortagePrediction(); break;
+                    case 3: findNearest(); break;
+                    case 4: printf(GREEN "Finder Logged Out!\n" RESET); break;
+                    case 0: printf("Exiting Program...\n"); exit(0);
+                    default: printf(RED "Invalid Choice!\n" RESET);
                 }
 
             } while (ch != 4);
