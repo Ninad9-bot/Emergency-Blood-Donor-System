@@ -1,68 +1,43 @@
 # 🩸 Emergency Blood & Donor Management System
 
-A console-based Blood & Donor Management System developed using **C Programming**. This project helps manage blood donors, blood stock, hospital information, appointments, and blood usage through a role-based login system.
+A console-based **C programming project** designed to manage blood donors, blood stock, hospital information, appointments, and monthly blood usage.
 
 ## 📌 Project Overview
 
-The Emergency Blood & Donor Management System is designed to simplify basic blood bank operations and help users manage donor information and blood availability efficiently.
+The Emergency Blood & Donor Management System helps manage essential blood bank operations through a simple, menu-driven interface. It supports role-based access and file handling for storing and retrieving records.
 
 ## ✨ Features
 
-- 🔐 Role-Based Login System
-- 👨‍⚕️ Doctor Login
-- 👨‍💼 Leader Login
-- 🔍 Blood Donor Search
-- 🩸 Blood Stock Management
-- 🏥 Hospital Information Management
-- 📅 Appointment Management
-- 📊 Monthly Blood Usage Tracking
-- ⚠️ Blood Shortage Prediction
-- 💾 File Handling for Data Storage
+- **Role-Based Login:** Separate access for Doctor, Leader, and Finder.
+- **Donor Management:** Add and view donor details.
+- **Blood Stock Management:** Update and check blood availability.
+- **Hospital Management:** Find the nearest registered hospital in the same city based on stored distance.
+- **Appointment Management:** Book, view, and check appointments.
+- **Monthly Usage Tracking:** Record blood usage.
+- **Shortage Prediction:** Estimate daily demand using monthly usage data.
+- **File Handling:** Store records in text files.
+- **Input Validation:** Validate important inputs such as mobile numbers, blood groups, and integers.
+- **Console Interface:** Menu-driven interface with colored output.
 
 ## 🛠️ Technologies Used
 
-- **Programming Language:** C
-- **Compiler:** GCC (MinGW)
-- **IDE:** Visual Studio Code
-- **Concepts:** Structures, Functions, File Handling, Pointers, Conditional Statements
+- C Programming
+- Structures
+- Functions
+- File Handling
+- Conditional Statements and Loops
+- String Handling
+- MinGW GCC Compiler
 
 ## 👥 User Roles
 
-| Role | Username |
+| Role | Access |
 |---|---|
-| Doctor | NINAD |
-| Leader | ALPESH |
-| Finder | ASMITA |
+| Doctor | Blood bank and donor-related operations |
+| Leader | Management-related operations |
+| Finder | Hospital and blood availability-related operations |
 
-*Demo login credentials are maintained in the source code. Do not use these credentials in a production system.*
-
-## ⚙️ Installation & Execution
-
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/Ninad9-bot/Emergency-Blood-Donor-System.git
-```
-
-### 2. Open Project Folder
-
-```bash
-cd Emergency-Blood-Donor-System
-```
-
-### 3. Compile the Program
-
-```bash
-gcc blood.c -o blood.exe
-```
-
-### 4. Run the Program
-
-**Windows PowerShell:**
-
-```powershell
-.\blood.exe
-```
+*Access to individual operations depends on the permissions implemented in the source code.*
 
 ## 📂 Project Structure
 
@@ -71,7 +46,6 @@ Emergency-Blood-Donor-System/
 │
 ├── blood.c
 ├── README.md
-├── .gitignore
 ├── donors.txt
 ├── stock.txt
 ├── usage.txt
@@ -79,31 +53,85 @@ Emergency-Blood-Donor-System/
 └── appointments.txt
 ```
 
-*Data files may be created automatically by the program. The hospital file may require initial sample data.*
+The text files are used to store project records. Some files may be created automatically when the program runs.
+
+## ⚙️ Installation and Setup
+
+### 1. Install MinGW GCC
+
+Install MinGW and configure its `bin` directory in the Windows PATH environment variable.
+
+### 2. Verify GCC Installation
+
+Open PowerShell or the VS Code terminal:
+
+```powershell
+gcc --version
+```
+
+### 3. Clone the Repository
+
+```powershell
+git clone https://github.com/Ninad9-bot/Emergency-Blood-Donor-System.git
+```
+
+### 4. Open the Project Folder
+
+```powershell
+cd Emergency-Blood-Donor-System
+```
+
+### 5. Compile the Program
+
+```powershell
+gcc blood.c -o blood.exe
+```
+
+### 6. Run the Program
+
+```powershell
+.\blood.exe
+```
+
+## 🗃️ Data Storage
+
+The application uses text files to maintain records:
+
+| File | Purpose |
+|---|---|
+| `donors.txt` | Donor information |
+| `stock.txt` | Blood stock details |
+| `usage.txt` | Monthly blood usage |
+| `host.txt` | Hospital information |
+| `appointments.txt` | Appointment records |
 
 ## 🎯 Project Objectives
 
-- Manage blood donor records.
-- Track blood group availability.
-- Maintain hospital and appointment information.
-- Monitor blood usage.
-- Identify possible blood shortages.
+- Simplify basic blood bank management.
+- Maintain donor and blood stock records.
+- Help users identify nearby registered hospitals.
+- Manage donor appointments.
+- Track monthly blood usage and estimate shortages.
+- Demonstrate practical applications of C programming concepts.
 
-## 🚀 Future Improvements
+## 🔮 Future Enhancements
 
-- Improved data validation.
-- Duplicate donor detection.
-- Secure authentication.
+- Database integration using MySQL.
+- Improved authentication and password security.
 - Blood group compatibility checking.
-- Improved user interface.
-- Database integration.
+- Advanced hospital distance calculation.
+- Appointment conflict detection.
+- Graphical user interface.
+- Automated donor notifications.
 
 ## 👨‍💻 Developer
 
 **Ninad Shityalkar**
 
-GitHub: [@Ninad9-bot](https://github.com/Ninad9-bot)
+Computer Science Engineering Student
+
+GitHub: [Ninad9-bot](https://github.com/Ninad9-bot)
 
 ---
 
-⭐ If you find this project useful, consider giving it a star!
+*This project is developed for academic and educational purposes.*
