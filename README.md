@@ -124,14 +124,6 @@ The application uses text files to maintain records:
 - Graphical user interface.
 - Automated donor notifications.
 
-## 👨‍💻 Developer
 
-**Ninad Shityalkar**
-
-Computer Science Engineering Student
-
-GitHub: [Ninad9-bot](https://github.com/Ninad9-bot)
-
----
 
 *This project is developed for academic and educational purposes.*
